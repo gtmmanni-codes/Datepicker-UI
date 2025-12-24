@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.datepicker-container {
+    width: 100%;
+    max-width: 350px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    border: 1px solid #eaeaea;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.date-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s;
+    background-color: transparent;
+}
+
+.date-input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.input-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #95a5a6;
+    pointer-events: none;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+}
+
+.date-input:focus + .input-placeholder,
+.date-input:not(:placeholder-shown) + .input-placeholder {
+    top: 0;
+    left: 12px;
+    font-size: 0.8rem;
+    background-color: white;
+    padding: 0 5px;
+    color: #3498db;
+}
+
+.separator {
+    height: 1px;
+    background-color: #eee;
+    margin: 20px 0;
+}
+
+.calendar-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.month-year {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.day {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #2c3e50;
+    transition: all 0.2s;
+    cursor: default;
+    font-size: 0.95rem;
+    margin: 0 auto;
+}
+
+.day.empty {
+    background-color: transparent;
+    cursor: default;
+    visibility: hidden;
+}
+
+.day:hover:not(.empty) {
+    background-color: #f0f7ff;
+    color: #3498db;
+}
+
+.day.selected {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.icon-button {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to right, #2ecc71, #27ae60);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.icon-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(46, 204, 113, 0.4);
+}
+
+.icon-button:active {
+    transform: translateY(0);
+}
+
+.icon-button i {
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 480px) {
+    .datepicker-container {
+        padding: 20px;
+        max-width: 320px;
+    }
+    
+    .day {
+        height: 36px;
+        width: 36px;
+        font-size: 0.9rem;
+    }
+    
+    .month-year {
+        font-size: 1.3rem;
+    }
+}
